@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <title>My 2026 in review</title>
-<meta name="claude:search" content="A personal 2026 year in review told as a night at the cinema. Visitors scroll through one full-screen scene per moment and tap red velvet curtains to open them. Dark wine and crimson colours, tall film-poster lettering. Also known as a year recap or wrapped page.">
+<meta name="claude:search" content="A personal 2026 year in review told as a night at the cinema. It plays like a film, one full-screen scene at a time, with red velvet curtains that open by themselves or with a tap, and Back, Pause and Next buttons. Dark wine and crimson colours, tall film-poster lettering. Also known as a year recap or wrapped page.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=League+Gothic&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#1b0910;--deep:#10050a;--red:#a01c33;--red2:#6d1023;--ink:#f8ebe4;--soft:#d9b9b3;--light:#ffe9d6}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow:hidden}
 h1,h2{font-family:"League Gothic",Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:.95;margin:0;text-wrap:balance}
 p{margin:0}
 a{color:var(--light)}
 :focus-visible{outline:3px solid var(--light);outline-offset:4px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -24,10 +24,32 @@ a{color:var(--light)}
 .open>svg{position:absolute;inset:0;width:100%;height:100%}
 .open div{position:relative;text-align:center;color:#3a0d18;padding:0 16px;margin-top:-14vh}
 .open h1{font-size:clamp(110px,25vmin,250px);line-height:.85}
+.open .hook{margin-top:10px}
 .open p{font-size:clamp(17px,2.4vmin,22px);font-weight:600}
-.open a{position:absolute;bottom:26px;z-index:1;color:var(--ink);font-weight:600;padding:12px 20px;text-decoration:none;background:var(--red);border-radius:4px}
+#start{position:absolute;bottom:9%;z-index:1;min-height:56px;padding:0 32px;border:0;border-radius:4px;background:var(--ink);color:#3a0d18;font:600 20px Figtree,system-ui,sans-serif;cursor:pointer}
 </style>
-<header class="open">
+<style>
+#deck{height:calc(100vh - 116px);height:calc(100svh - 116px);display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+#deck::-webkit-scrollbar{display:none}
+#film{display:contents}
+#deck .slide{flex:0 0 100%;height:100%;min-height:0;scroll-snap-align:start;scroll-snap-stop:always;overflow-x:hidden;overflow-y:auto}
+#tease{display:block;width:100%;height:48px;border:0;padding:0 16px;background:var(--deep);color:#f6b48f;font:600 18px Figtree,system-ui,sans-serif;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .6s,transform .6s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tease.up{opacity:1;visibility:visible;transform:none}
+#tease b{color:var(--ink);margin-right:.35em}
+body{background:var(--deep)}
+@media(max-width:480px){#tease{font-size:15px;line-height:1.25;padding:0 14px;white-space:normal;text-wrap:balance}}
+#bar{height:68px;display:flex;align-items:center;gap:12px;padding:0 max(2vw,12px);background:var(--deep)}
+button.ctl{min-height:44px;padding:0 18px;border:0;border-radius:4px;background:#3d0f1b;color:var(--ink);font:600 16px Figtree,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+button.ctl#next{background:var(--ink);color:#3a0d18}
+button.ctl:disabled{opacity:.35;cursor:default}
+#play{min-width:84px}
+#track{flex:1;display:flex;gap:4px}
+#track i{flex:1;height:5px;border-radius:3px;background:#4a1a27}
+#track i.done{background:#f6b48f}
+@media(max-width:480px){#bar{gap:8px}button.ctl{padding:0 13px}#play{min-width:70px}#track{gap:2px}}
+</style>
+<div id="deck">
+<header class="open slide">
   <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs>
       <radialGradient id="scr" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#fff3e6"/><stop offset="1" stop-color="#e9b9a3"/></radialGradient>
@@ -44,26 +66,30 @@ a{color:var(--light)}
     <path d="M0 0H1200V60Q1100 120 1000 66Q900 124 800 66Q700 124 600 66Q500 124 400 66Q300 124 200 66Q100 120 0 60Z" fill="#8a182d"/>
     <g id="seats" fill="#3d0f1b"></g>
   </svg>
-  <div><p>A year in review</p><h1>2026</h1><p>Told in eight scenes</p></div>
-  <a href="#scene-1">Start the film</a>
+  <div><p>A year in review</p><h1>2026</h1><p class="hook">One new job. Two first places.<br>One unforgettable cup of coffee.</p></div>
+  <button id="start">Start the film</button>
 </header>
 
 <style>
-.scene{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(32px,6vh,72px) max(5vw,16px)}
-.scene.alt{background:#2b0c17}
+.scene{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(20px,4vh,64px) max(5vw,16px)}
+.scene{background:#1f0a12}.scene.alt{background:#2b0c17}
 .month{color:var(--soft);font-weight:600;font-size:19px}
 .scene h2{font-size:clamp(44px,5.9vw,88px);margin:8px 0 18px}
 .line{font-size:clamp(18px,1.7vw,22px);max-width:32ch}
-.stage{position:relative;display:block;width:100%;aspect-ratio:4/3;padding:0;border:10px solid var(--deep);background:var(--light);overflow:hidden;cursor:pointer;font:inherit;color:#3a0d18}
+.stage{position:relative;display:block;width:min(100%,calc((100vh - 284px)*1.333));margin-inline:auto;aspect-ratio:4/3;padding:0;border:10px solid var(--deep);background:var(--light);overflow:hidden;cursor:pointer;font:inherit;color:#3a0d18}
 .stage svg{position:absolute;inset:0;width:100%;height:100%}
 .half{position:absolute;top:0;bottom:0;width:51%;background:repeating-linear-gradient(90deg,#6d1023 0,#b3243e 22px,#6d1023 44px);transition:transform 1s cubic-bezier(.6,0,.2,1)}
 .half.l{left:0}.half.r{right:0}
 .on .l{transform:translateX(-90%)}.on .r{transform:translateX(90%)}
 .tap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--ink);color:#3a0d18;font-weight:600;padding:12px 20px;border-radius:4px;white-space:nowrap;transition:opacity .3s}
 .on .tap{opacity:0}
+.slide:not([inert]) .stage:not(.on) .l{animation:peek 1.7s .7s ease-in-out}
+.slide:not([inert]) .stage:not(.on) .r{animation:peek2 1.7s .7s ease-in-out}
+@keyframes peek{45%,60%{transform:translateX(-16%)}}
+@keyframes peek2{45%,60%{transform:translateX(16%)}}
 .extra{margin-top:14px;min-height:3.2em;color:var(--soft);visibility:hidden}
 .extra.show{visibility:visible}
-@media(max-width:640px){.scene{grid-template-columns:minmax(0,1fr);align-content:center}.scene h2{font-size:clamp(40px,12.8vw,72px)}}
+@media(max-width:640px){.scene{grid-template-columns:minmax(0,1fr);align-content:center}.scene h2{font-size:clamp(40px,12.8vw,72px)}.scene{gap:20px;padding-block:20px}.stage{width:min(100%,calc((100vh - 456px)*1.333));margin-inline:0}.scene .line{font-size:17px}.extra{min-height:4.6em;font-size:16px;margin-top:10px}}
 </style>
 <main id="film"></main>
 <style>
@@ -73,7 +99,7 @@ a{color:var(--light)}
 .rest h2{font-size:clamp(46px,7.5vw,104px);margin:6px 0 14px}
 .rest p{font-size:clamp(18px,1.8vw,22px);font-weight:600;max-width:30ch}
 </style>
-<template id="rest"><section class="rest" id="intermission"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="1200" height="800" fill="#f6b48f"/><circle cx="800" cy="250" r="92" fill="#fff3e6"/>
+<template id="rest"><section class="slide rest" id="intermission"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="1200" height="800" fill="#f6b48f"/><circle cx="800" cy="250" r="92" fill="#fff3e6"/>
 <path d="M0 520L170 400 300 470 470 340 640 470 800 360 960 460 1200 330V800H0z" fill="#e59a7c"/>
 <path d="M300 800L560 470 660 560 860 270 1010 440 1080 390 1300 640V800z" fill="#b8604f"/><path d="M860 270L1010 440 1080 390 1300 640V800H940q-70-260-80-530z" fill="#96443c"/><path d="M860 270l74 84-32-6-22 34-24-26-30 22-24-14z" fill="#fff3e6"/>
 <path d="M0 640Q260 540 520 630T1200 560V800H0z" fill="#7a2433"/><path d="M0 720Q340 620 660 700T1200 660V800H0z" fill="#3d0f1b"/>
@@ -83,14 +109,15 @@ a{color:var(--light)}
 <div><p>Intermission</p><h2>Away from the screen</h2><p>I went trekking and spent time out in nature.</p></div></section></template>
 
 <style>
-.also{padding:clamp(56px,10vh,110px) max(5vw,16px);background:#2b0c17}
+.also{padding:clamp(28px,5vh,90px) max(5vw,16px);background:#2b0c17}
 .also h2{font-size:clamp(46px,6.4vw,92px);margin-bottom:28px}
 .also ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));column-gap:clamp(24px,5vw,72px)}
 .also li{padding:18px 0;border-top:1px solid #5b1c2c}
 .also b{display:block;font:400 30px/1.1 "League Gothic",Impact,"Arial Narrow",sans-serif;margin-bottom:4px}
 .also li{color:var(--soft)}.also b{color:var(--ink)}
+@media(max-width:640px){.also{padding-block:14px}.also h2{font-size:42px;margin-bottom:12px}.also li{padding:7px 0;font-size:15px;line-height:1.4}.also b{font-size:23px;margin-bottom:1px}}
 </style>
-<section class="also"><h2>Also showing in 2026</h2><ul>
+<section class="slide also"><h2>Also showing in 2026</h2><ul>
 <li><b>FixAnything.AI</b>An app that suggests safe fixes from a photo, built to qualify for a hackathon. <a href="https://fixanything-ai-995067881756.us-west1.run.app">Try it</a></li>
 <li><b>My first open source pull request</b>I sent a small fix to ChromaDB in July. It is still open for review. <a href="https://github.com/chroma-core/chroma/pull/7380">See it</a></li>
 <li><b>Four builds in 90 minutes</b>A Google Antigravity 2.0 workshop, where I made a conference website and a focus timer.</li>
@@ -105,11 +132,14 @@ a{color:var(--light)}
 .end p{font-size:20px;max-width:36ch}
 .end a{font-weight:600;padding:12px 20px;background:var(--deep);border-radius:4px;text-decoration:none}
 </style>
-<footer class="end">
+<footer class="slide end">
   <h2>Thanks for watching</h2>
   <p>That was my 2026.</p>
-  <a href="#top" id="again">Watch it again</a>
+  <button class="ctl" id="again">Watch it again</button>
 </footer>
+</div>
+<button id="tease"></button>
+<nav id="bar" aria-label="Film controls"><button class="ctl" id="back">Back</button><button class="ctl" id="play">Play</button><div id="track" role="img" aria-label="Progress"></div><button class="ctl" id="next">Next</button></nav>
 
 <script>
 {
@@ -172,9 +202,49 @@ ${person(108,184,1,'#a01c33','#d99b84')}${person(292,184,1,'#e8b7a0','#a65f45')}
 <path d="M128 122h50v30h-24l-14 12v-12h-12z" fill="#fbdcc6"/><g fill="#a01c33"><circle cx="141" cy="137" r="4"/><circle cx="153" cy="137" r="4"/><circle cx="165" cy="137" r="4"/></g><path d="M272 122h-46v30h22l14 12v-12h10z" fill="#a01c33"/><path d="M234 132h30M234 142h20" stroke="#fff3e6" stroke-width="4"/>`);
 const art={job,grad,io,first,astro,meet,bi,wall};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-document.getElementById('film').innerHTML=scenes.map((s,i)=>`<section class="scene${i%2?' alt':''}" id="scene-${i+1}"><div><p class="month">${esc(s.month)}</p><h2>${esc(s.title)}</h2><p class="line">${esc(s.line)}</p></div><div><button class="stage" id="stage-${i+1}" aria-expanded="false" aria-label="Open the curtain on ${esc(s.title)}">${art[s.art]}<span class="half l"></span><span class="half r"></span><span class="tap">Tap to open the curtain</span></button><p class="extra">${esc(s.extra||'')} ${s.link?`<a href="${esc(s.link[1])}">${esc(s.link[0])}</a>`:''}</p></div></section>`+(i===4?document.getElementById('rest').innerHTML:'')).join('');
-document.querySelectorAll('.stage').forEach(b=>b.addEventListener('click',()=>{const on=b.classList.toggle('on');b.setAttribute('aria-expanded',on);b.nextElementSibling.classList.toggle('show',on)}));
-document.getElementById('again').addEventListener('click',e=>{e.preventDefault();document.querySelectorAll('.stage.on').forEach(b=>b.click());scrollTo({top:0})});
+document.getElementById('film').innerHTML=scenes.map((s,i)=>`<section class="slide scene${i%2?' alt':''}" id="scene-${i+1}"><div><p class="month">${esc(s.month)}</p><h2>${esc(s.title)}</h2><p class="line">${esc(s.line)}</p></div><div><button class="stage" id="stage-${i+1}" aria-expanded="false" aria-label="Open the curtain on ${esc(s.title)}">${art[s.art]}<span class="half l"></span><span class="half r"></span><span class="tap">Tap to open the curtain</span></button><p class="extra">${esc(s.extra||'')} ${s.link?`<a href="${esc(s.link[1])}">${esc(s.link[0])}</a>`:''}</p></div></section>`+(i===4?document.getElementById('rest').innerHTML:'')).join('');
+const $=id=>document.getElementById(id),deck=$('deck'),slides=[...deck.querySelectorAll('.slide')],last=slides.length-1;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let cur=0,playing=false,timers=[],settle;
+const curtain=(b,on)=>{b.classList.toggle('on',on);b.setAttribute('aria-expanded',on);b.nextElementSibling.classList.toggle('show',on)};
+$('track').innerHTML=slides.map(()=>'<i></i>').join('');
+// How long each screen stays up while the film plays, in milliseconds.
+// The line that appears before each scene ends, one per screen in order.
+const teasers=['','Two years of work, one big day.','The best part of Google I/O was not on the stage.','Two quizzes. Guess where I finished.','I built an AI that is not allowed to do the math.','I closed the laptop.','Rooms full of people I had never met.','What if every number had to prove itself?','So what do I want from 2027?','Everything that did not fit.','',''];
+const tease=ms=>timers.push(setTimeout(()=>{if(!teasers[cur])return;const b=document.createElement('b');b.textContent='Next:';$('tease').replaceChildren(b,teasers[cur]);$('tease').classList.add('up')},ms));
+const hold=el=>el.classList.contains('scene')?10500:el.classList.contains('also')?16000:6500;
+function show(){
+  slides.forEach((e,i)=>{e.inert=i!==cur});
+  [...$('track').children].forEach((e,i)=>e.classList.toggle('done',i<=cur));
+  $('track').setAttribute('aria-label',`Screen ${cur+1} of ${slides.length}`);
+  $('back').disabled=cur===0;$('next').disabled=cur===last;
+  timers.forEach(clearTimeout);timers=[];
+  $('tease').classList.remove('up');
+  tease(playing?(slides[cur].classList.contains('scene')?6500:3200):4000);
+  if(playing&&cur===last)playing=false;
+  $('play').textContent=playing?'Pause':'Play';
+  if(!playing)return;
+  const b=slides[cur].querySelector('.stage');
+  if(b)timers.push(setTimeout(()=>curtain(b,true),2600));
+  timers.push(setTimeout(()=>go(cur+1),hold(slides[cur])));
+}
+function go(i){cur=Math.max(0,Math.min(last,i));deck.scrollTo({left:cur*deck.clientWidth,behavior:calm?'auto':'smooth'});show()}
+const pause=()=>{if(playing){playing=false;show()}};
+const play=()=>{playing=true;go(cur===0?1:cur)};
+const restart=()=>{document.querySelectorAll('.stage').forEach(b=>curtain(b,false));cur=0;play()};
+document.querySelectorAll('.stage').forEach(b=>b.addEventListener('click',()=>{pause();curtain(b,!b.classList.contains('on'))}));
+$('start').addEventListener('click',play);
+$('again').addEventListener('click',restart);
+$('play').addEventListener('click',()=>playing?pause():cur===last?restart():play());
+$('next').addEventListener('click',()=>{playing=false;go(cur+1)});
+$('tease').addEventListener('click',()=>go(cur+1));
+$('back').addEventListener('click',()=>{playing=false;go(cur-1)});
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();playing=false;go(cur+(e.key==='ArrowRight'?1:-1))}});
+// A swipe moves the deck itself, so catch up once it stops.
+deck.addEventListener('scroll',()=>{clearTimeout(settle);settle=setTimeout(()=>{const i=Math.round(deck.scrollLeft/deck.clientWidth);if(i!==cur){playing=false;cur=i;show()}},160)});
+addEventListener('resize',()=>deck.scrollTo({left:cur*deck.clientWidth,behavior:'auto'}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+show();
 let seats='';
 for(let r=0;r<2;r++)for(let i=-1;i<13;i++){const x=i*100+(r?0:50),y=650+r*75;seats+=`<path d="M${x} 810V${y+22}q0-22 22-22h50q22 0 22 22V810z" fill="${r?'#1b0910':'#4a1220'}"/>`}
 document.getElementById('seats').innerHTML=seats;
