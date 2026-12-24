@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My 2026 in review</title>
+<meta name="claude:search" content="A personal 2026 year in review told as a night at the cinema. Visitors scroll through one full-screen scene per moment and tap red velvet curtains to open them. Dark wine and crimson colours, tall film-poster lettering. Also known as a year recap or wrapped page.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=League+Gothic&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1b0910;--deep:#10050a;--red:#a01c33;--red2:#6d1023;--ink:#f8ebe4;--soft:#d9b9b3;--light:#ffe9d6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"League Gothic",Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:.95;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--light)}
+:focus-visible{outline:3px solid var(--light);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.open{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow:hidden;background:var(--deep)}
+.open>svg{position:absolute;inset:0;width:100%;height:100%}
+.open div{position:relative;text-align:center;color:#3a0d18;padding:0 16px;margin-top:-14vh}
+.open h1{font-size:clamp(110px,25vmin,250px);line-height:.85}
+.open p{font-size:clamp(17px,2.4vmin,22px);font-weight:600}
+.open a{position:absolute;bottom:26px;z-index:1;color:var(--ink);font-weight:600;padding:12px 20px;text-decoration:none;background:var(--red);border-radius:4px}
+</style>
+<header class="open">
+  <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="scr" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#fff3e6"/><stop offset="1" stop-color="#e9b9a3"/></radialGradient>
+      <linearGradient id="cur"><stop offset="0" stop-color="#5a0c1c"/><stop offset=".5" stop-color="#b3243e"/><stop offset="1" stop-color="#5a0c1c"/></linearGradient>
+      <pattern id="fold" width="58" height="800" patternUnits="userSpaceOnUse"><rect width="58" height="800" fill="url(#cur)"/></pattern>
+      <linearGradient id="floor" x2="0" y2="1"><stop offset="0" stop-color="#7a2433"/><stop offset="1" stop-color="#10050a"/></linearGradient>
+    </defs>
+    <rect width="1200" height="800" fill="#2a0c16"/>
+    <rect x="0" y="560" width="1200" height="240" fill="url(#floor)"/>
+    <rect x="330" y="100" width="540" height="440" fill="#10050a"/>
+    <rect x="342" y="112" width="516" height="416" fill="url(#scr)"/>
+    <path d="M0 0H330C330 220 300 420 215 600H0Z" fill="url(#fold)"/>
+    <path d="M1200 0H870C870 220 900 420 985 600H1200Z" fill="url(#fold)"/>
+    <path d="M0 0H1200V60Q1100 120 1000 66Q900 124 800 66Q700 124 600 66Q500 124 400 66Q300 124 200 66Q100 120 0 60Z" fill="#8a182d"/>
+    <g id="seats" fill="#3d0f1b"></g>
+  </svg>
+  <div><p>A year in review</p><h1>2026</h1><p>Told in eight scenes</p></div>
+  <a href="#scene-1">Start the film</a>
+</header>
+
+<style>
+.scene{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(32px,6vh,72px) max(5vw,16px)}
+.scene.alt{background:#2b0c17}
+.month{color:var(--soft);font-weight:600;font-size:19px}
+.scene h2{font-size:clamp(44px,5.9vw,88px);margin:8px 0 18px}
+.line{font-size:clamp(18px,1.7vw,22px);max-width:32ch}
+.stage{position:relative;display:block;width:100%;aspect-ratio:4/3;padding:0;border:10px solid var(--deep);background:var(--light);overflow:hidden;cursor:pointer;font:inherit;color:#3a0d18}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.half{position:absolute;top:0;bottom:0;width:51%;background:repeating-linear-gradient(90deg,#6d1023 0,#b3243e 22px,#6d1023 44px);transition:transform 1s cubic-bezier(.6,0,.2,1)}
+.half.l{left:0}.half.r{right:0}
+.on .l{transform:translateX(-90%)}.on .r{transform:translateX(90%)}
+.tap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--ink);color:#3a0d18;font-weight:600;padding:12px 20px;border-radius:4px;white-space:nowrap;transition:opacity .3s}
+.on .tap{opacity:0}
+.extra{margin-top:14px;min-height:3.2em;color:var(--soft);visibility:hidden}
+.extra.show{visibility:visible}
+@media(max-width:640px){.scene{grid-template-columns:minmax(0,1fr);align-content:center}.scene h2{font-size:clamp(40px,12.8vw,72px)}}
+</style>
+<main id="film"></main>
+<style>
+.rest{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:#f6b48f;color:#3a0d18;padding:clamp(56px,12vh,120px) max(5vw,16px)}
+.rest svg{position:absolute;inset:0;width:100%;height:100%}
+.rest div{position:relative;max-width:560px}
+.rest h2{font-size:clamp(46px,7.5vw,104px);margin:6px 0 14px}
+.rest p{font-size:clamp(18px,1.8vw,22px);font-weight:600;max-width:30ch}
+</style>
+<template id="rest"><section class="rest" id="intermission"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="1200" height="800" fill="#f6b48f"/><circle cx="800" cy="250" r="92" fill="#fff3e6"/>
+<path d="M0 520L170 400 300 470 470 340 640 470 800 360 960 460 1200 330V800H0z" fill="#e59a7c"/>
+<path d="M300 800L560 470 660 560 860 270 1010 440 1080 390 1300 640V800z" fill="#b8604f"/><path d="M860 270L1010 440 1080 390 1300 640V800H940q-70-260-80-530z" fill="#96443c"/><path d="M860 270l74 84-32-6-22 34-24-26-30 22-24-14z" fill="#fff3e6"/>
+<path d="M0 640Q260 540 520 630T1200 560V800H0z" fill="#7a2433"/><path d="M0 720Q340 620 660 700T1200 660V800H0z" fill="#3d0f1b"/>
+<path d="M560 800C640 752 470 726 560 692 640 662 590 640 660 622" fill="none" stroke="#f6b48f" stroke-width="9" stroke-dasharray="22 13"/>
+<g fill="#4a1220"><path d="M900 640l34-92 34 92zM908 606l26-76 26 76z"/><path d="M990 634l26-72 26 72zM996 606l20-60 20 60z"/><path d="M286 640l26-72 26 72zM292 612l20-60 20 60z"/></g>
+<g><path d="M664 600l-10 34M668 600l12 32" stroke="#1b0910" stroke-width="7" stroke-linecap="round"/><path d="M656 562h20l4 42h-28z" fill="#1b0910"/><rect x="640" y="562" width="18" height="30" rx="5" fill="#a01c33"/><circle cx="668" cy="548" r="11" fill="#1b0910"/><path d="M676 570l16 14M692 566v68" stroke="#1b0910" stroke-width="5" stroke-linecap="round"/></g></svg>
+<div><p>Intermission</p><h2>Away from the screen</h2><p>I went trekking and spent time out in nature.</p></div></section></template>
+
+<style>
+.also{padding:clamp(56px,10vh,110px) max(5vw,16px);background:#2b0c17}
+.also h2{font-size:clamp(46px,6.4vw,92px);margin-bottom:28px}
+.also ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));column-gap:clamp(24px,5vw,72px)}
+.also li{padding:18px 0;border-top:1px solid #5b1c2c}
+.also b{display:block;font:400 30px/1.1 "League Gothic",Impact,"Arial Narrow",sans-serif;margin-bottom:4px}
+.also li{color:var(--soft)}.also b{color:var(--ink)}
+</style>
+<section class="also"><h2>Also showing in 2026</h2><ul>
+<li><b>FixAnything.AI</b>An app that suggests safe fixes from a photo, built to qualify for a hackathon. <a href="https://fixanything-ai-995067881756.us-west1.run.app">Try it</a></li>
+<li><b>My first open source pull request</b>I sent a small fix to ChromaDB in July. It is still open for review. <a href="https://github.com/chroma-core/chroma/pull/7380">See it</a></li>
+<li><b>Four builds in 90 minutes</b>A Google Antigravity 2.0 workshop, where I made a conference website and a focus timer.</li>
+<li><b>An AI companion that talks</b>A Google workshop where I built a character that speaks out loud with lip-sync.</li>
+<li><b>Microsoft AI Skills Fest</b>A week of lessons on data, security and AI agents, and a badge at the end.</li>
+<li><b>And many more</b>More events, more ideas and more new people than one page can hold.</li>
+</ul></section>
+
+<style>
+.end{min-height:100vh;min-height:100svh;display:grid;place-content:center;justify-items:center;text-align:center;gap:22px;padding:48px 16px;background:var(--red)}
+.end h2{font-size:clamp(72px,15vw,190px)}
+.end p{font-size:20px;max-width:36ch}
+.end a{font-weight:600;padding:12px 20px;background:var(--deep);border-radius:4px;text-decoration:none}
+</style>
+<footer class="end">
+  <h2>Thanks for watching</h2>
+  <p>That was my 2026.</p>
+  <a href="#top" id="again">Watch it again</a>
+</footer>
+
+<script>
+{
+// EDIT YOUR SCENES HERE. Each one has a month, title, line, extra text and an optional link.
+const scenes=[
+ {art:'job',month:'April',title:'I joined a new job',line:'A new start, one month before my graduation ceremony.',
+  extra:'Day one.'},
+ {art:'grad',month:'May',title:'I graduated',line:'I walked at the ceremony for my master’s in computer science.',
+  extra:'San Francisco Bay University. I finished the degree in December 2025 and celebrated in May.'},
+ {art:'io',month:'May',title:'I went to Google I/O',line:'The best moment was not on the main stage. It was at the coffee booth.',
+  extra:'I described my happy place, and AI turned it into latte art printed on my cup.',link:['Read my posts on Medium','https://medium.com/@bhprakash26']},
+ {art:'first',month:'June',title:'First place, twice',line:'I finished 1st in both quizzes at Google Cloud’s AI workshop in Sunnyvale.',
+  extra:'Three labs in one day. My takeaway: AI is only as powerful as the context you give it.'},
+ {art:'astro',month:'July',title:'AstroTruth went live',line:'The LLM never computes. The engine never interprets.',
+  extra:'It calculates a Vedic birth chart first, then lets AI explain only those facts.',link:['Open AstroTruth','https://astrotruth.vercel.app/']},
+ {art:'meet',month:'All year',title:'I kept showing up',line:'I went to many interviews, seminars, tech events and workshops.',
+  extra:'I met new people along the way.'},
+ {art:'bi',month:'October',title:'GroundedBI went live',line:'Ask a question about sales, and every number is checked before you see it.',
+  extra:'It runs on made-up sales data, so anyone can try it.',link:['Ask GroundedBI','https://groundedbi.vercel.app/']},
+ {art:'wall',month:'December',title:'I put 2027 on the wall',line:'I turned what I want next into a page anyone can open.',
+  extra:'Five figures, laid out like a research paper.',link:['Open my 2027 vision board','https://erprakash26.github.io/2027-vision-board/']}
+];
+const frame=(x,y,w,h,art)=>`<rect x="${x+7}" y="${y+9}" width="${w}" height="${h}" fill="#b98472"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#5b2a22"/><svg x="${x+7}" y="${y+7}" width="${w-14}" height="${h-14}" viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice">${art}</svg>`;
+const wall=`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#e8b7a0"/><path d="M130 0H270L370 262H30Z" fill="#fbdcc6"/><rect y="262" width="400" height="38" fill="#7a3a30"/><rect y="258" width="400" height="5" fill="#fff0e2"/>`
++frame(110,24,180,104,'<rect width="100" height="60" fill="#f3cdb4"/><rect y="46" width="100" height="14" fill="#a7604a"/><rect x="26" y="10" width="48" height="33" rx="2" fill="#2a0c16"/><rect x="28" y="12" width="44" height="28" fill="#fff3e6"/><path d="M31 18h11v14H31zM45 18h11v14H45zM59 18h11v14H59z" fill="#a01c33"/><path d="M20 43h60l4 4H16z" fill="#4a2028"/>')
++frame(48,142,140,48,'<rect width="100" height="60" fill="#d99b84"/><rect x="24" y="12" width="52" height="34" fill="#fff3e6"/><rect x="24" y="12" width="52" height="7" fill="#a01c33"/><path d="M30 40V32h5v8zM38 40V27h5v13zM46 40V30h5v10z" fill="#6d1023"/><path d="M57 26h14M57 31h14M57 36h10" stroke="#8a5a50" stroke-width="2"/>')
++frame(212,142,140,48,'<rect width="100" height="60" fill="#b8705a"/><path d="M14 16l36-4v38l-36 4zM86 16l-36-4v38l36 4z" fill="#fff3e6"/><path d="M20 23l24-3M20 30l24-3M20 37l24-3M56 20l24 3M56 27l24 3M56 34l16 2" stroke="#6d1023" stroke-width="2"/>')
++frame(48,202,140,48,'<rect width="100" height="60" fill="#f0c3a6"/><rect y="44" width="100" height="16" fill="#8d4a38"/><path d="M20 44c0-10 2-18 4-18 6 6 12 3 16-2 8 10 18 14 34 15 6 1 7 5 6 8H20z" fill="#a01c33"/><path d="M19 46h62v4H19z" fill="#fff3e6"/><path d="M40 28l6-3M45 32l6-3M50 35l6-3" stroke="#fff3e6" stroke-width="2"/>')
++frame(212,202,140,48,'<rect width="100" height="60" fill="#f6b48f"/><circle cx="66" cy="27" r="9" fill="#fff3e6"/><path d="M0 36q25-14 50-3t50-2v29H0z" fill="#a4553f"/><path d="M0 46q30-9 100 0v14H0z" fill="#5b2030"/>')+`</svg>`;
+const pic=x=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${x}</svg>`;
+const io=pic(`<rect width="400" height="300" fill="#7a3a30"/><path d="M0 0H400V90L0 190z" fill="#8d4a38"/><path d="M0 60H400M0 210H400" stroke="#6a2f27" stroke-width="3"/>
+<ellipse cx="212" cy="166" rx="138" ry="126" fill="#4a1a1c"/><circle cx="200" cy="150" r="130" fill="#e8b7a0"/><circle cx="200" cy="150" r="118" fill="#fff3e6"/><path d="M296 126h44q22 0 22 24t-22 24h-44z" fill="#fff3e6"/><path d="M312 142h24q8 0 8 8t-8 8h-24z" fill="#7a3a30"/><circle cx="200" cy="150" r="100" fill="#e8b7a0"/><circle cx="200" cy="150" r="92" fill="#6b2f22"/>
+<svg x="118" y="68" width="164" height="164" viewBox="0 0 164 164"><defs><clipPath id="cup"><circle cx="82" cy="82" r="80"/></clipPath></defs><g clip-path="url(#cup)"><rect width="164" height="164" fill="#a65f45"/><circle cx="112" cy="46" r="17" fill="#fff3e6"/><path d="M-4 108L40 44l22 32 16-20 48 56v60H-4z" fill="#f3cdb4"/><path d="M40 44l22 32-12-2-10 12-9-9-11 3z" fill="#fff3e6"/><path d="M78 56l18 22-10-1-8 8-9-12z" fill="#fff3e6"/><path d="M-4 112q42-22 84 0t88-6v62H-4z" fill="#fbdcc6"/><path d="M-4 132q50-14 92 2t80-6v40H-4z" fill="#8a4a3c"/><path d="M118 122v-14M118 112l-10 8h20zM118 104l-8 8h16zM136 126v-12M136 116l-8 7h16zM136 109l-6 7h12z" stroke="#6b2f22" stroke-width="2" fill="#6b2f22"/></g></svg>
+<path d="M36 270l70-52" stroke="#fbdcc6" stroke-width="10" stroke-linecap="round"/><ellipse cx="32" cy="272" rx="22" ry="13" transform="rotate(-36 32 272)" fill="#fbdcc6"/>`);
+const medal=(x,r)=>`<g transform="rotate(${r} ${x} 60)"><path d="M${x-26} 0h24l18 96h-24z" fill="#a01c33"/><path d="M${x+26} 0h-24l-18 96h24z" fill="#c9485c"/><circle cx="${x+5}" cy="147" r="50" fill="#5b2a22"/><circle cx="${x}" cy="140" r="50" fill="#f6b48f"/><circle cx="${x}" cy="140" r="38" fill="#fff3e6"/><path d="M${x-15} 126l18-14h7v46h11v9h-34v-9h11v-32l-13 8z" fill="#a01c33"/></g>`;
+const first=pic(`<rect width="400" height="300" fill="#e8b7a0"/><path d="M110 0H290L400 236H0z" fill="#fbdcc6"/><rect y="232" width="400" height="68" fill="#7a3a30"/><rect y="226" width="400" height="8" fill="#fff0e2"/>${medal(132,3)}${medal(268,-3)}
+<path d="M138 212h124v58H138z" fill="#2a0c16"/><path d="M146 220h108v44H146z" fill="#3a0d1c"/><path d="M122 270h156l12 10H110z" fill="#e8b7a0"/><path d="M158 232l7 6-7 6M172 246h16" fill="none" stroke="#f6b48f" stroke-width="4"/><path d="M200 234h42M200 246h28" stroke="#d99b84" stroke-width="4"/>`);
+const tick=(x,y)=>`<circle cx="${x}" cy="${y}" r="12" fill="#a01c33"/><path d="M${x-5} ${y}l4 4 7-8" fill="none" stroke="#fff3e6" stroke-width="3.5"/>`;
+const bi=pic(`<rect width="400" height="300" fill="#5b1524"/><path d="M0 0H400L0 230z" fill="#6d1c2e"/><rect x="58" y="44" width="300" height="222" fill="#2a0c16"/><rect x="48" y="34" width="300" height="222" fill="#fff3e6"/><path d="M48 34h300v34H48z" fill="#e8b7a0"/><path d="M62 51h130" stroke="#6d1023" stroke-width="7"/><path d="M314 44h22v14h-22z" fill="#a01c33"/>
+<path d="M66 110H330M66 152H330M66 194H330" stroke="#f3cdb4" stroke-width="2"/><g fill="#d99b84"><path d="M76 134h30v102H76zM120 118h30v118h-30zM208 160h30v76h-30zM252 142h30v94h-30zM296 126h30v110h-30z"/></g><path d="M164 178h30v58h-30z" fill="#a01c33"/><path d="M62 236H334" stroke="#5b2a22" stroke-width="4"/>${tick(91,114)}${tick(135,98)}${tick(179,158)}${tick(223,140)}${tick(267,122)}${tick(311,106)}`);
+const job=pic(`<rect width="400" height="300" fill="#5b1524"/><path d="M0 238H400V300H0z" fill="#3d0f1b"/><path d="M0 230H400V239H0z" fill="#7a2c3d"/>
+<rect x="138" y="26" width="136" height="212" fill="#2a0c16"/><rect x="148" y="36" width="116" height="202" fill="#fff3e6"/><circle cx="206" cy="104" r="30" fill="#f6b48f"/><path d="M148 196V150h20v-22h24v36h16v-50h26v36h14v-16h16v62z" fill="#e8b7a0"/><path d="M148 196h116v42H148z" fill="#f3cdb4"/><path d="M148 238H264L352 300H76z" fill="#f6b48f"/>
+<path d="M264 36l62-18v236l-62-16z" fill="#a01c33"/><path d="M274 52l42-11v82l-42 3zM274 144l42-1v88l-42-9z" fill="#7d1428"/><circle cx="314" cy="134" r="6" fill="#f6b48f"/>
+<path d="M54 84h56v72H54z" fill="#2a0c16"/><path d="M48 78h56v72H48z" fill="#fff3e6"/><path d="M48 78h56v16H48z" fill="#e8b7a0"/><path d="M58 106h8v8h-8zM72 106h8v8h-8zM86 106h8v8h-8zM58 122h8v8h-8zM86 122h8v8h-8z" fill="#d99b84"/><circle cx="76" cy="126" r="9" fill="none" stroke="#a01c33" stroke-width="4"/>
+<path d="M170 296l34-10 44 10z" fill="#c06a52"/><path d="M196 236l-6 56M212 236l8 56" stroke="#1b0910" stroke-width="13" stroke-linecap="round"/><path d="M182 172q0-14 14-14h18q14 0 14 14l3 72h-52z" fill="#2a0c16"/><path d="M205 158h9q14 0 14 14l3 72h-20z" fill="#4a1220"/><circle cx="205" cy="140" r="15" fill="#a65f45"/><path d="M189 140q-1-18 16-18t16 18l-5 8h-22z" fill="#1b0910"/><path d="M226 176l10 48" stroke="#4a1220" stroke-width="11" stroke-linecap="round"/><path d="M220 230h36v26h-36z" fill="#a01c33"/><path d="M231 230v-7h14v7" fill="none" stroke="#6d1023" stroke-width="4"/>`);
+const cap=(x,y,k,r)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})"><path d="M-46 10v34q46 26 92 0V10z" fill="#1b0910"/><path d="M0 -38L96 2 0 42-96 2z" fill="#2a0c16"/><path d="M0 -38L96 2 0 42z" fill="#4a1220"/><path d="M0 2L70 14V58" fill="none" stroke="#f6b48f" stroke-width="5"/><path d="M62 56h16l5 30H57z" fill="#f6b48f"/><circle cy="2" r="6" fill="#f6b48f"/></g>`;
+const grad=pic(`<rect width="400" height="300" fill="#e8b7a0"/><path d="M130 0H270L400 300H0z" fill="#fbdcc6"/><circle cx="200" cy="120" r="84" fill="#fff3e6"/>
+${cap(200,104,1.05,-8)}${cap(76,72,.42,18)}${cap(330,62,.42,-22)}
+<g fill="#a01c33"><path d="M50 140l12 5-5 11-12-5zM118 30l11-4 4 10-11 4zM284 28l10 6-6 10-10-6zM346 130l12-3 3 11-12 3zM104 176l9 7-7 9-9-7zM302 172l12 2-2 11-12-2z"/></g><g fill="#c06a52"><circle cx="66" cy="196" r="5"/><circle cx="338" cy="186" r="5"/><circle cx="150" cy="18" r="5"/><circle cx="252" cy="186" r="4"/></g>
+<path d="M0 252H400V300H0z" fill="#7a3a30"/><path d="M0 246H400V254H0z" fill="#fff0e2"/><ellipse cx="204" cy="272" rx="112" ry="8" fill="#5b2a22"/><path d="M106 224h188v42H106z" fill="#fff3e6"/><path d="M106 252h188v14H106z" fill="#f3cdb4"/><ellipse cx="106" cy="245" rx="9" ry="21" fill="#f3cdb4"/><ellipse cx="294" cy="245" rx="9" ry="21" fill="#d99b84"/><ellipse cx="294" cy="245" rx="4" ry="11" fill="#8a5a50"/><path d="M188 224h24v42h-24z" fill="#a01c33"/><path d="M196 262l-16 28 14-3 6 9 8-32z" fill="#6d1023"/><path d="M204 262l16 28-14-3-6 9-4-32z" fill="#a01c33"/>`);
+const astro=pic(`<rect width="400" height="300" fill="#3a0d1c"/><g fill="none" stroke="#7a2c3d" stroke-width="2"><circle cx="200" cy="150" r="138"/><circle cx="200" cy="150" r="176"/><circle cx="200" cy="150" r="216"/></g>
+<g fill="#fbdcc6"><circle cx="30" cy="40" r="2"/><circle cx="70" cy="110" r="2"/><circle cx="358" cy="52" r="2.5"/><circle cx="336" cy="132" r="2"/><circle cx="46" cy="236" r="2.5"/><circle cx="376" cy="222" r="2"/><circle cx="20" cy="166" r="2"/></g>
+<circle cx="48" cy="78" r="17" fill="#f6b48f"/><path d="M48 61a17 17 0 0 1 0 34 24 24 0 0 0 0-34" fill="#c06a52"/><circle cx="350" cy="250" r="22" fill="#d99b84"/><path d="M350 228a22 22 0 0 1 0 44 32 32 0 0 0 0-44" fill="#8a4a3c"/><ellipse cx="350" cy="250" rx="36" ry="8" fill="none" stroke="#fff3e6" stroke-width="4"/>
+<rect x="104" y="54" width="208" height="208" fill="#1b0910"/><rect x="96" y="46" width="208" height="208" fill="#fff3e6"/><path d="M200 46L304 150 200 254 96 150z" fill="#fbdcc6"/><path d="M200 46l52 52-52 52-52-52z" fill="#f6b48f"/><path d="M96 46H304V254H96zM96 46L304 254M304 46L96 254M200 46L304 150 200 254 96 150z" fill="none" stroke="#6d1023" stroke-width="5"/>
+<g fill="#a01c33"><circle cx="200" cy="96" r="11"/><circle cx="148" cy="66" r="6"/><circle cx="148" cy="150" r="8"/><circle cx="246" cy="142" r="6"/><circle cx="262" cy="158" r="6"/><circle cx="284" cy="204" r="7"/><circle cx="200" cy="206" r="8"/><circle cx="116" cy="98" r="6"/></g>`);
+const person=(x,y,k,c,h)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-46 130V62q0-34 34-34h24q34 0 34 34v68z" fill="${c}"/><path d="M12 28q34 0 34 34v68H24V62q0-26-12-34z" fill="#1b0910" opacity=".18"/><path d="M-9 14H9v18q-9 9-18 0z" fill="${h}"/><circle r="23" cy="-2" fill="${h}"/><path d="M-24-2q-2-26 24-26t24 26q-12-4-18-13-10 12-30 13z" fill="#2a0c16"/><path d="M-12 30L0 72 12 30" fill="none" stroke="#fff3e6" stroke-width="4"/><path d="M-14 70h28v32h-28z" fill="#fff3e6"/><path d="M-14 70h28v9h-28z" fill="#f6b48f"/><path d="M-8 87H8M-8 94H3" stroke="#8a5a50" stroke-width="3"/></g>`;
+const meet=pic(`<rect width="400" height="300" fill="#7a3a30"/><path d="M130 0H270L400 230H0z" fill="#8d4a38"/><rect x="112" y="24" width="176" height="92" fill="#5b2a22"/><rect x="119" y="31" width="162" height="78" fill="#fff3e6"/><path d="M134 48h62M134 62h46M134 76h54" stroke="#b98472" stroke-width="6"/><path d="M214 92V72h14v20zM234 92V58h14v34zM254 92V46h14v46z" fill="#a01c33"/><path d="M0 232H400V300H0z" fill="#4a1a1c"/>
+<g fill="#5b2a22"><circle cx="36" cy="160" r="15"/><path d="M8 240v-36q0-24 22-24h12q22 0 22 24v36z"/><circle cx="364" cy="160" r="15"/><path d="M336 240v-36q0-24 22-24h12q22 0 22 24v36z"/><circle cx="200" cy="156" r="15"/><path d="M172 240v-36q0-24 22-24h12q22 0 22 24v36z"/></g>
+${person(108,184,1,'#a01c33','#d99b84')}${person(292,184,1,'#e8b7a0','#a65f45')}${person(200,212,1.05,'#f6b48f','#c98d76')}
+<path d="M128 122h50v30h-24l-14 12v-12h-12z" fill="#fbdcc6"/><g fill="#a01c33"><circle cx="141" cy="137" r="4"/><circle cx="153" cy="137" r="4"/><circle cx="165" cy="137" r="4"/></g><path d="M272 122h-46v30h22l14 12v-12h10z" fill="#a01c33"/><path d="M234 132h30M234 142h20" stroke="#fff3e6" stroke-width="4"/>`);
+const art={job,grad,io,first,astro,meet,bi,wall};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+document.getElementById('film').innerHTML=scenes.map((s,i)=>`<section class="scene${i%2?' alt':''}" id="scene-${i+1}"><div><p class="month">${esc(s.month)}</p><h2>${esc(s.title)}</h2><p class="line">${esc(s.line)}</p></div><div><button class="stage" id="stage-${i+1}" aria-expanded="false" aria-label="Open the curtain on ${esc(s.title)}">${art[s.art]}<span class="half l"></span><span class="half r"></span><span class="tap">Tap to open the curtain</span></button><p class="extra">${esc(s.extra||'')} ${s.link?`<a href="${esc(s.link[1])}">${esc(s.link[0])}</a>`:''}</p></div></section>`+(i===4?document.getElementById('rest').innerHTML:'')).join('');
+document.querySelectorAll('.stage').forEach(b=>b.addEventListener('click',()=>{const on=b.classList.toggle('on');b.setAttribute('aria-expanded',on);b.nextElementSibling.classList.toggle('show',on)}));
+document.getElementById('again').addEventListener('click',e=>{e.preventDefault();document.querySelectorAll('.stage.on').forEach(b=>b.click());scrollTo({top:0})});
+let seats='';
+for(let r=0;r<2;r++)for(let i=-1;i<13;i++){const x=i*100+(r?0:50),y=650+r*75;seats+=`<path d="M${x} 810V${y+22}q0-22 22-22h50q22 0 22 22V810z" fill="${r?'#1b0910':'#4a1220'}"/>`}
+document.getElementById('seats').innerHTML=seats;
+}
+</script>
+</body>
+</html>
